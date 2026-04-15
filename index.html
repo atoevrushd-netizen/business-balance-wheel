@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a12" />
+  <title>Чархи Мувозинати Бизнес — Сайдахтам Атоев</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: #060a12;
+      color: #cbd5e1;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+    ::selection { background-color: rgba(34,211,238,0.28); color: #f8fafc; }
+
+    /* ── Lang switcher ── */
+    .lang-switcher {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: #0c1424;
+      border: 1px solid rgba(34,211,238,0.2);
+      border-radius: 2rem;
+      padding: 3px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 0.35rem 0.85rem;
+      border-radius: 2rem;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 180ms;
+      font-family: inherit;
+      letter-spacing: 0.04em;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      color: #060a12;
+      box-shadow: 0 0 12px rgba(34,211,238,0.35);
+    }
+    .lang-btn:not(.active):hover { color: #94a3b8; }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── Header ── */
+    .header { text-align: center; margin-bottom: 3rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #22d3ee;
+      margin-bottom: 0.75rem;
+    }
+    .title {
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 800;
+      color: #f1f5f9;
+      letter-spacing: -0.025em;
+      margin: 0 0 1rem;
+      line-height: 1.15;
+    }
+    .title span {
+      background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 45%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #94a3b8;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+    .divider {
+      width: 3rem;
+      height: 1px;
+      background: linear-gradient(90deg, #22d3ee, #38bdf8);
+      margin: 1.25rem auto 0;
+    }
+
+    /* ── Steps (hidden) ── */
+    .steps { display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:2.5rem; }
+    .step { display:flex; align-items:center; gap:0.5rem; font-size:13px; font-weight:500; color:#475569; }
+    .step.active { color:#22d3ee; }
+    .step.done { color:#38bdf8; }
+    .step-num { width:28px; height:28px; border-radius:50%; border:1.5px solid #1e3a4a; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:#0c1424; flex-shrink:0; }
+    .step.active .step-num { border-color:#22d3ee; background:rgba(34,211,238,0.12); color:#22d3ee; }
+    .step.done .step-num { border-color:#38bdf8; background:rgba(56,189,248,0.15); color:#38bdf8; }
+    .step-line { width:2rem; height:1px; background:#1e3a4a; flex-shrink:0; }
+
+    /* ── Main grid ── */
+    .main-grid { display:grid; grid-template-columns:1fr 420px; gap:2rem; align-items:start; }
+    @media (max-width:860px) { .main-grid { grid-template-columns:1fr; } }
+
+    /* ── Question cards ── */
+    .questions-panel { display:flex; flex-direction:column; gap:0.75rem; }
+    .question-card {
+      background:#141e33;
+      border-radius:1rem;
+      padding:1.25rem 1.5rem;
+      border:1px solid rgba(34,211,238,0.1);
+      box-shadow:0 4px 24px rgba(0,0,0,0.3);
+      transition:border-color 250ms, box-shadow 250ms;
+    }
+    .question-card:hover { border-color:rgba(34,211,238,0.22); box-shadow:0 4px 32px rgba(0,0,0,0.4),0 0 0 1px rgba(34,211,238,0.08); }
+    .question-card.active { border-color:rgba(34,211,238,0.4); box-shadow:0 4px 32px rgba(0,0,0,0.45),0 0 24px rgba(34,211,238,0.08); }
+    .q-header { display:flex; align-items:flex-start; gap:0.875rem; margin-bottom:0.875rem; }
+    .q-badge { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; margin-top:1px; }
+    .q-text { font-size:14px; font-weight:500; color:#e2e8f0; line-height:1.5; }
+
+    /* ── Slider ── */
+    .slider-row { display:flex; align-items:center; gap:0.875rem; }
+    .slider-wrap { flex:1; position:relative; }
+    input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:2px; background:#1a2740; outline:none; cursor:pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,0.25),0 2px 8px rgba(34,211,238,0.4); cursor:pointer; transition:box-shadow 150ms,transform 150ms; }
+    input[type=range]::-webkit-slider-thumb:hover { box-shadow:0 0 0 5px rgba(34,211,238,0.2),0 2px 12px rgba(34,211,238,0.5); transform:scale(1.1); }
+    input[type=range]::-moz-range-thumb { width:20px; height:20px; border:none; border-radius:50%; background:#22d3ee; box-shadow:0 0 0 3px rgba(34,211,238,0.25); cursor:pointer; }
+    .slider-val { min-width:2rem; text-align:center; font-size:18px; font-weight:800; color:#22d3ee; line-height:1; }
+    .tick-labels { display:flex; justify-content:space-between; margin-top:4px; }
+    .tick-labels span { font-size:9px; color:#334155; font-weight:500; }
+
+    /* ── Wheel panel ── */
+    .wheel-panel { position:sticky; top:2rem; }
+    .wheel-card { background:#141e33; border-radius:1.5rem; padding:1.75rem; border:1px solid rgba(34,211,238,0.12); box-shadow:0 12px 40px rgba(0,0,0,0.35),0 0 0 1px rgba(34,211,238,0.06); }
+    .wheel-title { font-size:13px; font-weight:600; color:#94a3b8; text-align:center; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:1.25rem; }
+    #wheelCanvas { display:block; width:100%; height:auto; }
+
+    /* ── Score grid ── */
+    .score-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-top:1.25rem; }
+    .score-item { display:flex; align-items:center; gap:0.5rem; font-size:12px; }
+    .score-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .score-label { color:#64748b; flex:1; }
+    .score-val { font-weight:700; color:#e2e8f0; }
+
+    /* ── Avg pill ── */
+    .avg-wrap { display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-top:1.25rem; padding:0.875rem 1.25rem; background:rgba(34,211,238,0.06); border-radius:0.875rem; border:1px solid rgba(34,211,238,0.15); }
+    .avg-label { font-size:13px; color:#64748b; }
+    .avg-val { font-size:1.75rem; font-weight:800; color:#22d3ee; line-height:1; }
+    .avg-max { font-size:12px; color:#334155; align-self:flex-end; padding-bottom:2px; }
+
+    /* ── Buttons ── */
+    .btn-primary { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; min-height:52px; border-radius:1rem; background:linear-gradient(135deg,#22d3ee 0%,#38bdf8 50%,#0ea5e9 100%); border:none; padding:0.875rem 1.5rem; font-size:15px; font-weight:700; color:#060a12; cursor:pointer; box-shadow:0 0 32px rgba(34,211,238,0.35); transition:filter 200ms,transform 200ms,box-shadow 200ms; margin-top:1.25rem; font-family:inherit; letter-spacing:-0.01em; }
+    .btn-primary:hover { filter:brightness(1.08); box-shadow:0 0 48px rgba(34,211,238,0.45); }
+    .btn-primary:active { transform:scale(0.98); }
+    .btn-primary:disabled { opacity:0.45; cursor:not-allowed; filter:none; box-shadow:none; }
+    .btn-ghost { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; min-height:44px; border-radius:0.875rem; border:1px solid rgba(34,211,238,0.25); background:rgba(15,26,46,0.6); padding:0.75rem 1.25rem; font-size:14px; font-weight:500; color:#cbd5e1; cursor:pointer; transition:border-color 200ms,box-shadow 200ms; font-family:inherit; }
+    .btn-ghost:hover { border-color:rgba(34,211,238,0.4); box-shadow:0 0 16px rgba(34,211,238,0.08); }
+
+    /* ── Result screen ── */
+    #resultScreen { display:none; }
+    #resultScreen.visible { display:block; }
+    #questionScreen.hidden { display:none; }
+    .result-card { background:#141e33; border-radius:1.5rem; padding:2rem; border:1px solid rgba(34,211,238,0.15); box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(34,211,238,0.08); margin-bottom:1.5rem; }
+    .result-title { font-size:1.25rem; font-weight:700; color:#f1f5f9; margin-bottom:0.5rem; }
+    .result-desc { font-size:14px; color:#64748b; line-height:1.6; margin-bottom:1.5rem; }
+    .result-bars { display:flex; flex-direction:column; gap:0.75rem; }
+    .bar-item { display:flex; align-items:center; gap:0.875rem; }
+    .bar-label { font-size:13px; color:#94a3b8; font-weight:500; width:140px; flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .bar-track { flex:1; height:8px; background:#0c1424; border-radius:4px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:4px; transition:width 800ms cubic-bezier(0.34,1.56,0.64,1); }
+    .bar-score { font-size:14px; font-weight:700; width:28px; text-align:right; }
+    .insights { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem; }
+    .insight-tag { font-size:12px; font-weight:500; padding:0.375rem 0.75rem; border-radius:6px; border:1px solid; }
+    .tag-low { background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:#fca5a5; }
+    .tag-mid { background:rgba(251,191,36,0.1); border-color:rgba(251,191,36,0.3); color:#fde68a; }
+    .tag-high { background:rgba(34,211,238,0.1); border-color:rgba(34,211,238,0.3); color:#67e8f9; }
+
+    /* ── WhatsApp big CTA ── */
+    .wa-cta { background:linear-gradient(135deg,rgba(37,211,102,0.08) 0%,rgba(34,211,238,0.05) 100%); border:1px solid rgba(37,211,102,0.22); border-radius:1.25rem; padding:1.5rem; display:flex; flex-direction:column; gap:1.25rem; margin-top:2rem; }
+    @media (min-width:640px) { .wa-cta { flex-direction:row; align-items:center; padding:1.5rem 2rem; } }
+    .wa-cta-icon { font-size:1.75rem; flex-shrink:0; }
+    .wa-cta-body { flex:1; }
+    .wa-cta-title { font-size:15px; font-weight:700; color:#f1f5f9; line-height:1.4; margin-bottom:0.3rem; }
+    .wa-cta-sub { font-size:13px; color:#64748b; line-height:1.55; }
+    .btn-wa-big { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:#25d366; color:#fff; font-size:15px; font-weight:700; padding:0.875rem 1.75rem; border-radius:1rem; border:none; cursor:pointer; box-shadow:0 4px 20px rgba(37,211,102,0.38); transition:filter 180ms,transform 150ms,box-shadow 180ms; font-family:inherit; text-decoration:none; white-space:nowrap; width:100%; min-height:52px; }
+    @media (min-width:640px) { .btn-wa-big { width:auto; min-width:220px; } }
+    .btn-wa-big:hover { filter:brightness(1.08); box-shadow:0 6px 28px rgba(37,211,102,0.48); }
+    .btn-wa-big:active { transform:scale(0.97); }
+
+    /* ── Toast ── */
+    .wa-copied-toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(20px); background:#1a2740; border:1px solid rgba(37,211,102,0.4); color:#f1f5f9; font-size:13px; font-weight:600; padding:0.625rem 1.25rem; border-radius:2rem; box-shadow:0 8px 32px rgba(0,0,0,0.4); opacity:0; transition:opacity 250ms,transform 250ms; z-index:1000; pointer-events:none; }
+    .wa-copied-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width:520px) {
+      .page { padding:1.25rem 0.75rem 3rem; }
+      .question-card { padding:1rem 1.1rem; }
+      .bar-label { width:110px; font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Language switcher -->
+<div class="lang-switcher">
+  <button class="lang-btn active" id="btnTg" onclick="setLang('tg')">ТҶ</button>
+  <button class="lang-btn" id="btnRu" onclick="setLang('ru')">РУ</button>
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="eyebrow" data-i18n="eyebrow"></span>
+    <h1 class="title"><span data-i18n="title1"></span> <span data-i18n="title2" style="background:linear-gradient(135deg,#67e8f9 0%,#22d3ee 45%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></span></h1>
+    <p class="subtitle" data-i18n="subtitle"></p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- HIDDEN: шаги навигации — вернуть по команде -->
+  <div class="steps" id="stepsBar" style="display:none;">
+    <div class="step active" id="step1">
+      <div class="step-num">1</div>
+      <span data-i18n="step1_lbl"></span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step2">
+      <div class="step-num">2</div>
+      <span data-i18n="step2_lbl"></span>
+    </div>
+  </div>
+
+  <!-- Question screen -->
+  <div id="questionScreen">
+    <div class="main-grid">
+
+      <!-- Left: Questions -->
+      <div class="questions-panel" id="questionsPanel"></div>
+
+      <!-- Right: Wheel -->
+      <div class="wheel-panel">
+        <div class="wheel-card">
+          <div class="wheel-title" data-i18n="wheel_title"></div>
+          <canvas id="wheelCanvas" width="380" height="380"></canvas>
+          <div class="score-grid" id="scoreGrid"></div>
+          <div class="avg-wrap">
+            <span class="avg-label" data-i18n="avg_label"></span>
+            <span class="avg-val" id="avgVal">0</span>
+            <span class="avg-max">/ 10</span>
+          </div>
+          <!-- HIDDEN: кнопка результата — вернуть по команде -->
+          <button class="btn-primary" id="showResultBtn" disabled style="display:none;">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="btn_show_result"></span>
+          </button>
+          <button class="btn-ghost" id="resetBtn" onclick="resetAll()" style="margin-top:0.75rem;">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1 4v6h6M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+            <span data-i18n="btn_reset"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка показать результат → переход в WhatsApp -->
+  <div style="margin-top:2rem;">
+    <button class="btn-primary" id="showResultBtn" onclick="openWhatsApp()">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span data-i18n="btn_show_result"></span>
+    </button>
+  </div>
+
+  <!-- HIDDEN: экран результатов — вернуть по команде -->
+  <div id="resultScreen" style="display:none !important;">
+    <div style="display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:start;" id="resultGrid">
+      <div>
+        <div class="result-card">
+          <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:0.875rem;">
+            <div class="result-title" style="margin:0;" data-i18n="result_stage_lbl"></div>
+            <div id="resultStage" style="font-size:1.1rem;font-weight:800;background:linear-gradient(135deg,#22d3ee,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></div>
+          </div>
+          <div class="result-desc" id="resultDesc"></div>
+          <div class="result-bars" id="resultBars"></div>
+          <div class="insights" id="insightTags"></div>
+        </div>
+        <button class="btn-ghost" id="backBtn" style="max-width:200px;" onclick="goBack()">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          <span data-i18n="btn_back"></span>
+        </button>
+      </div>
+      <div class="wheel-panel">
+        <div class="wheel-card">
+          <div class="wheel-title" data-i18n="wheel_title"></div>
+          <canvas id="wheelCanvasResult" width="380" height="380"></canvas>
+          <div class="avg-wrap" style="margin-top:1rem;">
+            <span class="avg-label" data-i18n="avg_label"></span>
+            <span class="avg-val" id="avgValResult">0</span>
+            <span class="avg-max">/ 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="wa-copied-toast" id="waCopiedToast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  TRANSLATIONS
+// ══════════════════════════════════════════════════════════
+const T = {
+  tg: {
+    eyebrow:         'Ташхиси бизнес',
+    title1:          'Чархи',
+    title2:          'Мувозинати Бизнес',
+    subtitle:        '8 самти муҳими бизнеси худро аз 1 то 10 баҳо диҳед ва бубинед бизнеси шумо дар кадом марҳила аст.',
+    wheel_title:     'Чархи бизнеси шумо',
+    avg_label:       'Баҳои миёна',
+    btn_reset:       'Аз нав',
+    btn_show_result: 'Натиҷаро нишон деҳ',
+    btn_back:        'Бозгашт',
+    step1_lbl:       'Баҳодиҳӣ',
+    step2_lbl:       'Натиҷа',
+    result_stage_lbl:'Марҳилаи бизнес:',
+    wa_cta_title:    'Мехоҳед бизнеси худро бо мутахассис баррасӣ кунед ва онро беҳтар созед?',
+    wa_cta_sub:      'Ба мастер-класс ё машварат ном нависед — мутахассис дар WhatsApp мунтазири шумо аст. Ҷавобҳои шумо худкор ҳамчун паём мефиристад.',
+    wa_btn:          'Дар WhatsApp нависед',
+    toast:           '✓ Паём нусха шуд — дар WhatsApp гузоред',
+    // WA message parts
+    wa_intro:        'Салом! Ман санҷиши бизнесро «Чархи Мувозинат» гузаштам.',
+    wa_results_hdr:  'НАТИҶАҲОИ МАН:',
+    wa_avg:          'Баҳои миёна',
+    wa_stage_lbl:    'Марҳилаи бизнес',
+    wa_critical:     'Заиф аст',
+    wa_growth:       'Рушд мумкин аст',
+    wa_strong:       'Қавӣ аст',
+    wa_outro:        'Мехоҳам бо мутахассис гуфтугӯ кунам ва бизнесамро беҳтар созам! 🚀',
+    // Stages
+    stage_scale:     'Васеъшавӣ',
+    stage_growth:    'Рушд',
+    stage_forming:   'Ташаккул',
+    stage_startup:   'Стартап',
+    stage_idea:      'Идея',
+    // Stage descriptions
+    desc_scale:      'Бизнеси шумо хуб ва бо низом кор мекунад. Ҳама чиз дар ҷойи худ аст. Акнун вақти он расидааст, ки онро васеъ созед — бозорҳои нав, кормандони бештар, даромади зиёдтар.',
+    desc_growth:     'Бизнес хуб кор мекунад, пояи устуворе дорад. Якчанд соҳа ислоҳ лозим аст. Ба ҷойҳои заиф диқат диҳед — дар 3–6 моҳи наздик натиҷаи хуб мебинед.',
+    desc_forming:    'Бизнес ҳоло шакл мегирад. Имконоти рушд ҳаст, аммо тартиби дуруст нест. Бояд равандҳо, фурӯш ва ҳисоби молиявиро мустаҳкам кунед — ин пояи асосии рушд аст.',
+    desc_startup:    'Бизнес дар аввали роҳ ё дар вазъияти душвор аст. Аксари соҳаҳо кӯмак лозим доранд. Аз асос оғоз кунед: маҳсулот, фурӯшҳои аввал, ҳисоби даромад ва хароҷот.',
+    desc_idea:       'Бизнес ҳанӯз оғоз нашудааст ё дар марҳилаи идея аст. Ин нуқтаи хуби оғоз аст — баҳодиҳии ростқавлона нишон медиҳад аз куҷо шурӯъ кардан лозим аст. Бо мантор кор кардан ин роҳро якчанд маротиба кӯтоҳ мекунад.',
+    // Insight tags
+    tag_critical:    '⚠️ Заиф аст',
+    tag_growth:      '📈 Рушд мумкин аст',
+    tag_strong:      '✦ Қавӣ аст',
+  },
+  ru: {
+    eyebrow:         'Диагностика бизнеса',
+    title1:          'Колесо',
+    title2:          'Баланса Бизнеса',
+    subtitle:        'Оцените 8 ключевых направлений вашего бизнеса по 10-балльной шкале и определите, на каком этапе развития он находится.',
+    wheel_title:     'Ваше колесо баланса',
+    avg_label:       'Средний балл',
+    btn_reset:       'Сбросить',
+    btn_show_result: 'Показать результат',
+    btn_back:        'Назад к оценке',
+    step1_lbl:       'Оценка',
+    step2_lbl:       'Результат',
+    result_stage_lbl:'Стадия бизнеса:',
+    wa_cta_title:    'Хотите разобрать результаты с экспертом и найти точки роста вашего бизнеса?',
+    wa_cta_sub:      'Запишитесь на консультацию или мастер-класс — специалист уже ждёт вас в WhatsApp. Ваши ответы автоматически отправятся как сообщение.',
+    wa_btn:          'Написать в WhatsApp',
+    toast:           '✓ Сообщение скопировано — вставьте в WhatsApp',
+    wa_intro:        'Привет! Я прошёл диагностику бизнеса «Колесо Баланса».',
+    wa_results_hdr:  'МОИ РЕЗУЛЬТАТЫ:',
+    wa_avg:          'Средний балл',
+    wa_stage_lbl:    'Стадия бизнеса',
+    wa_critical:     'Критические зоны',
+    wa_growth:       'Зоны роста',
+    wa_strong:       'Сильные стороны',
+    wa_outro:        'Хочу разобрать результаты с экспертом и найти точки роста! 🚀',
+    stage_scale:     'Масштабирование',
+    stage_growth:    'Развитие',
+    stage_forming:   'Становление',
+    stage_startup:   'Стартап',
+    stage_idea:      'Идея',
+    desc_scale:      'Ваш бизнес зрелый и системный. Все ключевые направления выстроены на высоком уровне. Вы готовы к масштабированию — выходу на новые рынки, увеличению команды и росту выручки без потери качества.',
+    desc_growth:     'Бизнес стабильно работает, есть понятная база. Несколько направлений требуют системной прокачки. Сфокусируйтесь на слабых зонах — это даст ощутимый рост уже в ближайшие 3–6 месяцев.',
+    desc_forming:    'Бизнес находится на этапе становления. Есть точки роста, но системности пока не хватает. Необходимо выстроить процессы, укрепить продажи и финансовый учёт — это фундамент для дальнейшего развития.',
+    desc_startup:    'Бизнес на начальном этапе или переживает кризис. Большинство направлений требуют серьёзной работы. Рекомендуется начать с базовых вещей: продукт, первые продажи, финансовая модель.',
+    desc_idea:       'Бизнес ещё не запущен или только зарождается. Это отличная точка для старта — честная оценка покажет, с чего начать путь к результату. Работа с ментором ускорит процесс в разы.',
+    tag_critical:    '⚠️ Критические зоны',
+    tag_growth:      '📈 Зоны роста',
+    tag_strong:      '✦ Сильные стороны',
+  }
+};
+
+// ══════════════════════════════════════════════════════════
+//  CATEGORIES (bilingual)
+// ══════════════════════════════════════════════════════════
+const CATEGORIES = [
+  {
+    id: 'revenue', icon: '📈', color: '#22d3ee',
+    label:    { tg: 'Даромад',    ru: 'Выручка' },
+    question: {
+      tg: 'Даромади бизнеси шумо дар 6 моҳи охир чӣ хел буд? Шумо аз миқдори пул даромадаатон қаноатмандед?',
+      ru: 'Насколько вы довольны текущим уровнем выручки и динамикой её роста за последние 6 месяцев?'
+    }
+  },
+  {
+    id: 'marketing', icon: '📣', color: '#38bdf8',
+    label:    { tg: 'Маркетинг',  ru: 'Маркетинг' },
+    question: {
+      tg: 'Оё маркетинги шумо кор мекунад? Ҳар моҳ муштариёни нав меоянд ва шумо медонед аз куҷо меоянд?',
+      ru: 'Насколько эффективно работает ваш маркетинг? Есть ли у вас стабильный поток новых клиентов?'
+    }
+  },
+  {
+    id: 'sales', icon: '🤝', color: '#818cf8',
+    label:    { tg: 'Фурӯш',      ru: 'Продажи' },
+    question: {
+      tg: 'Фурӯш дар бизнеси шумо хуб ташкил шудааст? Оё усулҳои фурӯш, скрипт ва тартиби баста кардани аҳд доред?',
+      ru: 'Насколько выстроена ваша система продаж? Есть ли скрипты, воронка и чёткий процесс закрытия сделок?'
+    }
+  },
+  {
+    id: 'team', icon: '👥', color: '#f472b6',
+    label:    { tg: 'Команда',     ru: 'Команда' },
+    question: {
+      tg: 'Командаи шумо чӣ хел кор мекунад? Оё кормандон корро худашон иҷро мекунанд, бидуни он ки шумо ҳамеша назорат кунед?',
+      ru: 'Как вы оцениваете качество своей команды? Выполняют ли сотрудники задачи без вашего постоянного участия?'
+    }
+  },
+  {
+    id: 'product', icon: '🚀', color: '#fb923c',
+    label:    { tg: 'Маҳсулот',   ru: 'Продукт' },
+    question: {
+      tg: 'Маҳсулот ё хидмати шумо дар бозор хуб мефурӯшад? Аз рақибон чӣ фарқ дорад ва одамон чаро маҳз шуморо интихоб мекунанд?',
+      ru: 'Насколько ваш продукт или услуга востребованы на рынке и отличаются от конкурентов?'
+    }
+  },
+  {
+    id: 'processes', icon: '⚙️', color: '#34d399',
+    label:    { tg: 'Равандҳо',   ru: 'Процессы' },
+    question: {
+      tg: 'Кор дар бизнеси шумо тибқи тартиб мегузарад? Ё ҳама чиз ба шумо вобаста аст ва бидуни шумо кор намеравад?',
+      ru: 'Насколько автоматизированы и систематизированы бизнес-процессы внутри компании?'
+    }
+  },
+  {
+    id: 'finance', icon: '💰', color: '#fbbf24',
+    label:    { tg: 'Молия',      ru: 'Финансы' },
+    question: {
+      tg: 'Шумо молияи бизнесатонро дақиқ медонед? Чанд пул даромад, чанд хароҷот ва чанд фоида мондааст — инро медонед?',
+      ru: 'Насколько прозрачен финансовый учёт в вашем бизнесе? Знаете ли вы точную прибыль и маржинальность?'
+    }
+  },
+  {
+    id: 'strategy', icon: '🎯', color: '#a78bfa',
+    label:    { tg: 'Стратегия',  ru: 'Стратегия' },
+    question: {
+      tg: 'Шумо медонед бизнеси шумо ба куҷо меравад? Нақшаи як соли наздик ҳаст ва медонед кадом қадамҳо бояд гузошта шаванд?',
+      ru: 'Насколько чётко вы понимаете, куда движется бизнес? Есть ли конкретный план развития на год вперёд?'
+    }
+  }
+];
+
+// ══════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════
+let lang = 'tg';
+const scores = Object.fromEntries(CATEGORIES.map(c => [c.id, 0]));
+
+// ══════════════════════════════════════════════════════════
+//  LANGUAGE SWITCH
+// ══════════════════════════════════════════════════════════
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById('btnTg').classList.toggle('active', l === 'tg');
+  document.getElementById('btnRu').classList.toggle('active', l === 'ru');
+  applyTranslations();
+  rebuildCards();
+  rebuildScoreGrid();
+  drawWheel('wheelCanvas');
+}
+
+function applyTranslations() {
+  const t = T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+//  BUILD QUESTION CARDS
+// ══════════════════════════════════════════════════════════
+function rebuildCards() {
+  const panel = document.getElementById('questionsPanel');
+  panel.innerHTML = '';
+  CATEGORIES.forEach((cat, i) => {
+    const label    = cat.label[lang];
+    const question = cat.question[lang];
+    const val      = scores[cat.id];
+
+    const card = document.createElement('div');
+    card.className = 'question-card' + (val > 0 ? ' active' : '');
+    card.id = `card-${cat.id}`;
+
+    const pct = val * 10;
+    const trackBg = val > 0
+      ? `linear-gradient(to right, ${cat.color} ${pct}%, #1a2740 ${pct}%)`
+      : '#1a2740';
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-badge" style="background:${cat.color}18;color:${cat.color};border:1px solid ${cat.color}33;">${i + 1}</div>
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${cat.color};margin-bottom:.25rem;">${cat.icon} ${label}</div>
+          <div class="q-text">${question}</div>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" min="0" max="10" step="1" value="${val}"
+            id="slider-${cat.id}"
+            style="background:${trackBg};"
+            oninput="handleSlider('${cat.id}', this.value, '${cat.color}')"
+          />
+          <div class="tick-labels">
+            ${Array.from({length:11},(_,n)=>`<span>${n}</span>`).join('')}
+          </div>
+        </div>
+        <div class="slider-val" id="val-${cat.id}" style="color:${cat.color};">${val}</div>
+      </div>
+    `;
+    panel.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+//  BUILD SCORE GRID
+// ══════════════════════════════════════════════════════════
+function rebuildScoreGrid() {
+  const grid = document.getElementById('scoreGrid');
+  grid.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const item = document.createElement('div');
+    item.className = 'score-item';
+    item.innerHTML = `
+      <div class="score-dot" style="background:${cat.color};"></div>
+      <span class="score-label">${cat.label[lang]}</span>
+      <span class="score-val" id="gscore-${cat.id}">${scores[cat.id]}</span>
+    `;
+    grid.appendChild(item);
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+//  SLIDER HANDLER
+// ══════════════════════════════════════════════════════════
+function handleSlider(id, val, color) {
+  const n = parseInt(val);
+  scores[id] = n;
+  const pct = n * 10;
+
+  document.getElementById(`val-${id}`).textContent = n;
+  document.getElementById(`gscore-${id}`).textContent = n;
+
+  const slider = document.getElementById(`slider-${id}`);
+  slider.style.background = `linear-gradient(to right, ${color} ${pct}%, #1a2740 ${pct}%)`;
+
+  document.getElementById(`card-${id}`).classList.toggle('active', n > 0);
+
+  updateAvg();
+  drawWheel('wheelCanvas');
+  checkAllAnswered();
+}
+
+function updateAvg() {
+  const avg = Object.values(scores).reduce((a,b)=>a+b,0) / CATEGORIES.length;
+  document.getElementById('avgVal').textContent = avg.toFixed(1);
+}
+
+function checkAllAnswered() {
+  const all = CATEGORIES.every(c => scores[c.id] > 0);
+  document.getElementById('showResultBtn').disabled = !all;
+}
+
+function resetAll() {
+  CATEGORIES.forEach(cat => {
+    scores[cat.id] = 0;
+  });
+  rebuildCards();
+  rebuildScoreGrid();
+  updateAvg();
+  drawWheel('wheelCanvas');
+  document.getElementById('showResultBtn').disabled = true;
+}
+
+// ══════════════════════════════════════════════════════════
+//  DRAW WHEEL
+// ══════════════════════════════════════════════════════════
+function drawWheel(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const maxR = (Math.min(W,H)/2) - 48;
+  const N = CATEGORIES.length;
+  const startAngle = -Math.PI/2;
+  const step = (Math.PI*2)/N;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Rings
+  for (let ring = 10; ring >= 1; ring--) {
+    const r = (ring/10)*maxR;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.strokeStyle = ring%5===0 ? 'rgba(34,211,238,0.18)' : 'rgba(34,211,238,0.06)';
+    ctx.lineWidth   = ring%5===0 ? 1.2 : 0.8;
+    ctx.stroke();
+    if (ring%5===0) {
+      ctx.fillStyle = 'rgba(100,116,139,0.7)';
+      ctx.font = '9px Inter,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ring, cx+4, cy-r+11);
+    }
+  }
+
+  // Spokes
+  for (let i = 0; i < N; i++) {
+    const a = startAngle + i*step;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + maxR*Math.cos(a), cy + maxR*Math.sin(a));
+    ctx.strokeStyle = 'rgba(34,211,238,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Polygon fill
+  const pts = CATEGORIES.map((cat,i) => {
+    const a = startAngle + i*step;
+    const r = (scores[cat.id]/10)*maxR;
+    return { x: cx+r*Math.cos(a), y: cy+r*Math.sin(a) };
+  });
+  const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,maxR);
+  grad.addColorStop(0,'rgba(34,211,238,0.35)');
+  grad.addColorStop(1,'rgba(56,189,248,0.08)');
+  ctx.beginPath();
+  pts.forEach((p,i) => i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(34,211,238,0.7)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Dots
+  CATEGORIES.forEach((cat,i) => {
+    if (scores[cat.id] > 0) {
+      const a = startAngle + i*step;
+      const r = (scores[cat.id]/10)*maxR;
+      const x = cx+r*Math.cos(a), y = cy+r*Math.sin(a);
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI*2);
+      ctx.fillStyle = cat.color;
+      ctx.fill();
+      ctx.strokeStyle = '#060a12';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  });
+
+  // Labels
+  CATEGORIES.forEach((cat,i) => {
+    const a = startAngle + i*step;
+    const lR = maxR + 28;
+    const x = cx+lR*Math.cos(a), y = cy+lR*Math.sin(a);
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(cat.icon, x, y-7);
+    ctx.font = '600 10px Inter,sans-serif';
+    ctx.fillStyle = scores[cat.id] > 0 ? cat.color : '#475569';
+    ctx.fillText(cat.label[lang], x, y+8);
+  });
+
+  // Center dot
+  ctx.beginPath();
+  ctx.arc(cx,cy,4,0,Math.PI*2);
+  ctx.fillStyle = 'rgba(34,211,238,0.5)';
+  ctx.fill();
+}
+
+// ══════════════════════════════════════════════════════════
+//  RESULT (hidden — вернуть по команде)
+// ══════════════════════════════════════════════════════════
+document.getElementById('showResultBtn').addEventListener('click', () => {
+  document.getElementById('questionScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('visible');
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step1').classList.add('done');
+  document.getElementById('step2').classList.add('active');
+  buildResult();
+  setTimeout(() => drawWheel('wheelCanvasResult'), 50);
+});
+
+function goBack() {
+  document.getElementById('resultScreen').classList.remove('visible');
+  document.getElementById('questionScreen').classList.remove('hidden');
+  document.getElementById('step1').classList.add('active');
+  document.getElementById('step1').classList.remove('done');
+  document.getElementById('step2').classList.remove('active');
+}
+
+function buildResult() {
+  const t = T[lang];
+  const avg = Object.values(scores).reduce((a,b)=>a+b,0) / CATEGORIES.length;
+  document.getElementById('avgValResult').textContent = avg.toFixed(1);
+
+  let stage, desc;
+  if      (avg>=8) { stage=t.stage_scale;   desc=t.desc_scale;   }
+  else if (avg>=6) { stage=t.stage_growth;  desc=t.desc_growth;  }
+  else if (avg>=4) { stage=t.stage_forming; desc=t.desc_forming; }
+  else if (avg>=2) { stage=t.stage_startup; desc=t.desc_startup; }
+  else             { stage=t.stage_idea;    desc=t.desc_idea;     }
+
+  document.getElementById('resultStage').textContent = stage;
+  document.getElementById('resultDesc').textContent = desc;
+
+  const sorted = [...CATEGORIES].sort((a,b) => scores[b.id]-scores[a.id]);
+  const barsEl = document.getElementById('resultBars');
+  barsEl.innerHTML = '';
+  sorted.forEach(cat => {
+    const s = scores[cat.id], pct = s*10;
+    const div = document.createElement('div');
+    div.className = 'bar-item';
+    div.innerHTML = `
+      <div class="bar-label" title="${cat.label[lang]}">${cat.icon} ${cat.label[lang]}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:${cat.color};" data-pct="${pct}"></div></div>
+      <div class="bar-score" style="color:${cat.color};">${s}</div>
+    `;
+    barsEl.appendChild(div);
+  });
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.bar-fill').forEach(el => { el.style.width = el.dataset.pct+'%'; });
+  });
+
+  const tagsEl = document.getElementById('insightTags');
+  tagsEl.innerHTML = '';
+  const low  = CATEGORIES.filter(c => scores[c.id]>0 && scores[c.id]<=3).map(c=>c.label[lang]);
+  const mid  = CATEGORIES.filter(c => scores[c.id]>=4 && scores[c.id]<=6).map(c=>c.label[lang]);
+  const high = CATEGORIES.filter(c => scores[c.id]>=7).map(c=>c.label[lang]);
+  if (low.length)  { const el=document.createElement('div'); el.className='insight-tag tag-low'; el.textContent=`${t.tag_critical}: ${low.join(', ')}`; tagsEl.appendChild(el); }
+  if (mid.length)  { const el=document.createElement('div'); el.className='insight-tag tag-mid'; el.textContent=`${t.tag_growth}: ${mid.join(', ')}`; tagsEl.appendChild(el); }
+  if (high.length) { const el=document.createElement('div'); el.className='insight-tag tag-high'; el.textContent=`${t.tag_strong}: ${high.join(', ')}`; tagsEl.appendChild(el); }
+}
+
+window.addEventListener('resize', () => {
+  const rg = document.getElementById('resultGrid');
+  if (rg) rg.style.gridTemplateColumns = window.innerWidth<=860 ? '1fr' : '1fr 420px';
+});
+
+// ══════════════════════════════════════════════════════════
+//  WHATSAPP
+// ══════════════════════════════════════════════════════════
+const WA_NUMBER = '992918175700';
+
+function buildWaMessage() {
+  const avg = Object.values(scores).reduce((a,b)=>a+b,0) / CATEGORIES.length;
+  const lines = [
+    `Салом! Натиҷаи диагностикаи ман (${avg.toFixed(1)} / 10). Чӣ хел метавонам натиҷаро бо мутахассис то 10 балл баланд бардорам?`,
+  ];
+  return lines.join('\n');
+}
+
+function showToast() {
+  const toast = document.getElementById('waCopiedToast');
+  toast.textContent = T[lang].toast;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 3000);
+}
+
+function openWhatsApp() {
+  const msg = buildWaMessage();
+  if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  showToast();
+}
+
+// ══════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════
+applyTranslations();
+rebuildCards();
+rebuildScoreGrid();
+drawWheel('wheelCanvas');
+</script>
+</body>
+</html>
